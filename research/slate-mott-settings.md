@@ -112,3 +112,18 @@ MO-TT capture list COMPLETE (Dec 26 2026): screenshots of all 3 Quick Sets, rang
   detector/envelope curve shape, not the times. Model them as envelope shapes on the same nominal times.
 
 MO-TT capture list COMPLETE (Dec 26 2026): all three Quick Sets read, ranges read, renders A-L measured.
+
+## Preset files (.epf) - format and first decodes (Dec 26 2026)
+- Plain XML (`<package>` / archive "MOtt-preset" / section ParameterValues), each parameter a normalised float64 0..1,
+  plus attributes (factoryPreset, pluginId 1297052788, tags, pluginVersion). ColorTheme (uint32) = the Quick Set colour (0 = OTT teal), cosmetic.
+- Mappings confirmed so far:
+  thresholds dB = 80*v - 80; attack/release ms = 0.1 * 50000^v (log 0.1..5000);
+  gains dB = 48*v - 24; crossovers / band ends Hz = 20 * 2^(10 v) (checked against the Phasy Trickery screenshot: 25, 50, 100, 200 Hz);
+  two-way switches stored 0.25 / 0.75 (SoftKnee 0.25 = Hard knee, PeakRMSMode 0.75 = RMS, Clip 0.25 = off, band State 0.75 = on);
+  3-way TimingsStyle 1/6 = Classic; Slope 5/6 = 48 dB/oct; Tone v=0.75 -> +50.
+  Ratios: DownwardRatio 0.0 and UpwardRatio 0.31889 both read 1:1 (white, straight) in the screenshot. Rest of the curve to calibrate from Quick Set preset files.
+- Phasy Trickery (factory, FX): bands span only 25 Hz - 200 Hz (LowEnd 25 Hz, crossovers 50 / 100 Hz, HighEnd 200 Hz), 48 dB/oct,
+  all ratios 1:1, band gains -3 / -6 / -3 dB, Tone Low +50. Outside the band range the signal passes untouched (the outer regions
+  have their own gain, LowEndGain/HighEndGain, 0 dB here). Render: no level dependence at all; -1.3 to -1.9 dB around 60-150 Hz,
+  +0.7 dB near 30 Hz, flat above 300 Hz. So the band ends are NOT cut filters: they bound the processed region.
+- Re-rendered Quick Sets (OTT/HIP_HOP/VOX.wav) are bit-identical to B/C/D: MO-TT renders deterministically.
