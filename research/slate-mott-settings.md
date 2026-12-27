@@ -157,3 +157,9 @@ Let c = 1 - 1/R ("compression amount": 0 = 1:1, 1 = inf, 2 = -1:1, negative = ex
 - Expander calibration point 1 (Buss Driver hover, Dec 26 2026): upward v = 0.1794 reads "1 : 2.00".
   Candidate curve c = -19 * ((0.318892 - v)/0.318892)^3.56 (fits 0 -> 1:20 and 0.1794 -> 1:2); predicts
   0.0846 -> about 1:7.4 and 0.0216 -> about 1:15.8. To confirm with Bass Enhancer (low) and Sparkle Punch (mid).
+- Expander segment SOLVED (Bass Enhancer / Sparkle Punch hovers): upward v < 0.318892 reads 1:s with
+  s = 1 / (1 - 0.95 * x^K), x = (0.318892 - v)/0.318892, K = 0.776. Checks: 0.0216 -> 1:10, 0.0846 -> 1:4,
+  0.1179 -> 1:3, 0.1794 -> 1:2, 0 -> 1:20. (The earlier power-law candidate was wrong.)
+- Negative segment VERIFIED: upward v 0.7657 reads -4.00:1, as the mirror-symmetric formula predicts (-3.97).
+- Timings is piecewise linear, not log: v 0..0.5 -> 10..100 %, 0.5..1 -> 100..1000 % (checked: 0.389 -> 80, 0.778 -> 600).
+Every MO-TT parameter now decodes. Capture list and preset study COMPLETE.

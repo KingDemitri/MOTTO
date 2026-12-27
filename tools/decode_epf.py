@@ -11,12 +11,12 @@ def thr(v): return 80*v-80
 def gain(v): return 48*v-24
 K=0.776   # shared skew of both ratio knobs, fitted to 7 readouts (error < 1.3%)
 def _r(c): return 'inf' if abs(1-c)<1e-9 else (f"{1/(1-c):.2f}:1" if c<1 else f"{1/(1-c):.2f}:1 (neg)")
-def down_ratio(v):          # 0 = 1:1, 0.5 = inf, 1 = -1:1 (upper half assumed mirror-symmetric, unverified)
+def down_ratio(v):          # 0 = 1:1, 0.5 = inf, 1 = -1:1 (upper half mirror-symmetric; verified on the upward knob (-4:1))
     if v<=0.5: return _r((2*v)**K)
     return _r(2-(2*(1-v))**K)
 def up_ratio(v):            # 0 = 1:20 expander, 0.318892 = 1:1, ~0.659 = inf, 1 = -1:1
     a=0.318892; w=(1-a)/2
-    if v<a: return f"expander ({v:.4f}; curve not calibrated, 0 = 1:20)"
+    if v<a: return f"1:{1/(1-0.95*((a-v)/a)**K):.2f} (expander)"   # 0 = 1:20; verified at 1:2, 1:3, 1:4, 1:10
     if v<=a+w: return _r(((v-a)/w)**K)
     return _r(2-((1-v)/w)**K)
 def sw(v): return 'on' if v>0.5 else 'off'
@@ -28,7 +28,7 @@ def decode(d):
     o['style']=['Classic','Smooth','Smack'][min(2,int(d['TimingsStyle']*3))]
     o['knee']='soft' if d['SoftKnee']>0.5 else 'hard'
     o['det']='RMS' if d['PeakRMSMode']>0.5 else 'Peak'
-    o['clip']=sw(d['Clip']); o['amount']=round(d['Amount']*100); o['timings']=f"{10*100**d['Timings']:.0f}%"
+    o['clip']=sw(d['Clip']); o['amount']=round(d['Amount']*100); t=d['Timings']; o['timings']=f"{(10+180*t) if t<=0.5 else (100+1800*(t-0.5)):.0f}%"   # piecewise linear 10-100-1000
     o['in/out']=(round(gain(d['InputGain']),1),round(gain(d['OutputGain']),1))
     o['tone']=(round((d['LowTone']*2-1)*100),round((d['HighTone']*2-1)*100))
     for b in ('Low','Mid','High'):
