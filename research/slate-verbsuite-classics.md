@@ -18,3 +18,19 @@ Both: L/R correlation 0.00 (fully decorrelated), true stereo (left-only impulse 
    perfectly linear (-30 dBFS impulse = exactly -24 dB lower), and TIME-VARYING: two identical impulses 12 s apart give
    completely uncorrelated tails, even in the first 100 ms (Fusion-IR modulation; every hit is different).
 Displayed "Decay" is not the measured T30 (plate 1.87 shown vs 2.13 measured; hall 3.44 shown vs ~5.3 mid-band).
+Units installed (user's list): FG-16X, FG-2000, FG-2016, FG-224, FG-224XL, FG-250, FG-3000, FG-3500, FG-480, FG-6000, FG-QRS.
+FG-BM7 not in the list (expansion probably not installed). FG-480 types: Ambiences, Chambers, Generics, Halls, Non-Linears,
+Plates, Reverse, Rooms, Spaces, Swept Reverb. FG-480 Rooms: CLA Room AL1 736 ms, L. Wood Room 2.00 s, Lg Chamber 898 ms,
+Med. Rm. (CLA) 705 ms, Medium Room 540 ms, Music Club 2.00 s, S. Bright 603 ms, S. Wood Room 692 ms.
+Browser quirk: the Type filter stays selected when switching Unit, so the list looks empty until it is cleared (UI behaviour).
+The top knobs (Attack, Predelay, Chorus, Width) never move when a patch loads: they are adjusters applied on top of the IR.
+
+R3 FG-480 Rooms "Music Club" (display 1.03 s): first energy 7.9 ms, biggest peak late at 68 ms (a strong reflection cluster).
+   T30 broadband 1.05 s, nearly flat: 63 Hz 1.14 ... 2k 1.04, 4k 0.97, 8k 0.83 s. True stereo (left-only -> R at +0.1 dB).
+R4 FG-QRS Chambers "Music Studio" (display 1.24 s): starts at once (0.3 ms), peak 41 ms. T30 1.25 s; 63 Hz 1.55 ... 8k 1.01 s.
+   NO cross-feed: a left-only impulse gives total silence on the right -> two separate mono reverbs (L->L, R->R),
+   still decorrelated (correlation -0.01).
+R5 FG-16X Reverse "Rev Init" (display 343 ms): no decay in the usual sense. Builds up in uneven steps over about 170 ms
+   (10 ms frames: -15, -31, -11, -25, -9, -20, ... 0 dB at 170 ms), holds about 50 ms, then falls about 70 dB in 250 ms.
+   Also no cross-feed (dual mono).
+All three: time-varying (identical impulses give uncorrelated tails) and perfectly linear.
