@@ -37,3 +37,13 @@ All three: time-varying (identical impulses give uncorrelated tails) and perfect
 Knob defaults (user, non-expanded view readouts): Attack 0, Predelay 0, Chorus 0, Width 0, Decay 0 (Decay knob points straight up =
 no change; it's an offset from the IR's own decay). Decay min/max readouts to note during R9/R10.
 -> Every R1-R8 render is the raw IR with no adjusters: Auto Park's 28 ms delay is built into the IR.
+
+R6 FG-224 Plates "Vocal Plate" (display 1.46 s): first 7.2 ms, peak 22 ms, T30 1.91 s; fairly flat 2.0-2.25 s to 2k, 4k 1.73, 8k 1.58.
+R6b FG-224 Plates "Perc. Plate" (display 1.66 s): first 3.6 ms, peak 15 ms, T30 1.96 s; 2.1-2.2 s to 2k, 4k 1.73, 8k 1.53.
+R7 FG-224 Halls "S. Cncrt. Hall A" (display 1.52 s): first 7.5 ms, peak 19 ms, T30 1.98 s; 125-250 Hz 2.70 s down to 8k 1.11 s
+   (strong bass-heavy hall tilt).
+FG-224 cross-feed: left-only impulse -> R at -5.9 dB (plates), -7.8 dB (hall): less spread than the 480 (-0.8 to -2.5 dB).
+BANDWIDTH (spectrum of the first 0.5 s of tail, relative to 500 Hz-2 kHz):
+   FG-480 A Plate: 8 kHz -3, 11-14 kHz -4/-5, 18-22 kHz -10 dB (full range).  FG-480 Auto Park: -6 / -8 / -9 / -15 (gentle roll-off).
+   FG-224 all three: 8-11 kHz -10/-11, then a brick wall: -45 to -69 dB above 11 kHz. The 224 reverb is band-limited to ~10 kHz
+   (the original ran at a low sample rate), while the 480 goes to ~20 kHz. Key character difference to reproduce.
