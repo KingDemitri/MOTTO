@@ -9,22 +9,32 @@ def hz(v): return 20*1000**v
 def ms(v): return 0.1*50000**v
 def thr(v): return 80*v-80
 def gain(v): return 48*v-24
+K=0.776   # shared skew of both ratio knobs, fitted to 7 readouts (error < 1.3%)
+def _r(c): return 'inf' if abs(1-c)<1e-9 else (f"{1/(1-c):.2f}:1" if c<1 else f"{1/(1-c):.2f}:1 (neg)")
+def down_ratio(v):          # 0 = 1:1, 0.5 = inf, 1 = -1:1 (upper half assumed mirror-symmetric, unverified)
+    if v<=0.5: return _r((2*v)**K)
+    return _r(2-(2*(1-v))**K)
+def up_ratio(v):            # 0 = 1:20 expander, 0.318892 = 1:1, ~0.659 = inf, 1 = -1:1
+    a=0.318892; w=(1-a)/2
+    if v<a: return f"expander ({v:.4f}; curve not calibrated, 0 = 1:20)"
+    if v<=a+w: return _r(((v-a)/w)**K)
+    return _r(2-((1-v)/w)**K)
 def sw(v): return 'on' if v>0.5 else 'off'
 def decode(d):
     o={}
     o['xover']=(round(hz(d['LowMidFrequency'])),round(hz(d['MidHighFrequency'])))
     o['ends']=(round(hz(d['LowEndFrequency'])), round(hz(d['HighEndFrequency'])))
-    o['slope']={1/6:12,0.5:24,5/6:48}.get(min((1/6,0.5,5/6),key=lambda k:abs(k-d['Slope'])))
+    o['slope']=[12,24,48][min(2,int(d['Slope']*3))]
     o['style']=['Classic','Smooth','Smack'][min(2,int(d['TimingsStyle']*3))]
     o['knee']='soft' if d['SoftKnee']>0.5 else 'hard'
     o['det']='RMS' if d['PeakRMSMode']>0.5 else 'Peak'
-    o['clip']=sw(d['Clip']); o['amount']=round(d['Amount']*100); o['timings']=d['Timings']
+    o['clip']=sw(d['Clip']); o['amount']=round(d['Amount']*100); o['timings']=f"{10*100**d['Timings']:.0f}%"
     o['in/out']=(round(gain(d['InputGain']),1),round(gain(d['OutputGain']),1))
     o['tone']=(round((d['LowTone']*2-1)*100),round((d['HighTone']*2-1)*100))
     for b in ('Low','Mid','High'):
         o[b]=dict(state=sw(d[b+'State']), amt=round(d[b+'Amount']*100), inG=round(gain(d[b+'InputGain']),1),
             outG=round(gain(d[b+'OutputGain']),1), dT=round(thr(d[b+'DownwardThreshold']),1), uT=round(thr(d[b+'UpwardThreshold']),1),
-            dR=round(d[b+'DownwardRatio'],4), uR=round(d[b+'UpwardRatio'],4), A=round(ms(d[b+'Attack']),2), R=round(ms(d[b+'Release']),1),
+            dR=down_ratio(d[b+'DownwardRatio']), uR=up_ratio(d[b+'UpwardRatio']), A=round(ms(d[b+'Attack']),2), R=round(ms(d[b+'Release']),1),
             link=round(d[b+'StereoLink']*200), clipLvl=round(thr(d[b+'Clip']),1), sc=sw(d[b+'SidechainInput']), scf=sw(d[b+'SidechainFiltering']))
     o['endGains']=(round(gain(d['LowEndGain']),1),round(gain(d['HighEndGain']),1))
     o['color']=d.get('ColorTheme')

@@ -142,3 +142,15 @@ Timings % = 10 * 100^v. Ratio calibration points so far: downward knob 0 = 1:1, 
 - FX tricks: gating by setting the upward knob to its expander end (v=0) on mid/high bands; muting a band with -24 dB output;
   stereo link 175% (crossed) on a hyper synth preset; per-band Amount 40% on a drum bus.
 MOTTO takeaways: same six categories; band ranges as a feature; gate/expander presets; clip as a tone tool; link > 100%.
+
+## Ratio knob mapping (solved Dec 26 2026 from the user's saved OTT / HIP HOP / VOX presets)
+Let c = 1 - 1/R ("compression amount": 0 = 1:1, 1 = inf, 2 = -1:1, negative = expansion). Shared skew K = 0.776.
+- Downward knob: v in [0, 0.5]: c = (2v)^K  (0 = 1:1, 0.5 = inf). Fits 6, 9, 12, 66.7 and inf within 1.3%.
+  v 0.4936 = 101:1, which the UI shows as "inf" (VOX high band) -> the readout says inf from about 100:1 up.
+- Upward knob: 0 = 1:20 expander, 0.318892 = 1:1; v in [0.318892, 0.6594]: c = ((v - 0.318892)/0.3406)^K. Fits 2, 3, 4.17 within 0.7%.
+- Upper halves (inf -> -1:1) assumed mirror-symmetric: c = 2 - (distance from 1 / segment width)^K. UNVERIFIED (no preset uses them).
+- Expander segment (upward knob below 0.3189) NOT calibrated yet; factory presets use it 54 times (gates). Needs hover readouts.
+- User-saved presets store switches as 0 / 1 (factory files use 0.25 / 0.75 bin centres); Slope 0 / 0.5 / 1 = 12 / 24 / 48.
+- ColorTheme: 0 OTT, 1 HIP HOP, 2 VOX. User presets save the colour of the Quick Set they came from.
+- Spectrum analyzer (screenshot): filled spectrum behind the bands plus each band's filter response curve drawn over it,
+  per-band level meters inside the band columns.
