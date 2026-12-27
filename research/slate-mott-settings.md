@@ -154,3 +154,6 @@ Let c = 1 - 1/R ("compression amount": 0 = 1:1, 1 = inf, 2 = -1:1, negative = ex
 - ColorTheme: 0 OTT, 1 HIP HOP, 2 VOX. User presets save the colour of the Quick Set they came from.
 - Spectrum analyzer (screenshot): filled spectrum behind the bands plus each band's filter response curve drawn over it,
   per-band level meters inside the band columns.
+- Expander calibration point 1 (Buss Driver hover, Dec 26 2026): upward v = 0.1794 reads "1 : 2.00".
+  Candidate curve c = -19 * ((0.318892 - v)/0.318892)^3.56 (fits 0 -> 1:20 and 0.1794 -> 1:2); predicts
+  0.0846 -> about 1:7.4 and 0.0216 -> about 1:15.8. To confirm with Bass Enhancer (low) and Sparkle Punch (mid).
