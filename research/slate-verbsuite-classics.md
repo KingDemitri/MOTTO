@@ -34,3 +34,6 @@ R5 FG-16X Reverse "Rev Init" (display 343 ms): no decay in the usual sense. Buil
    (10 ms frames: -15, -31, -11, -25, -9, -20, ... 0 dB at 170 ms), holds about 50 ms, then falls about 70 dB in 250 ms.
    Also no cross-feed (dual mono).
 All three: time-varying (identical impulses give uncorrelated tails) and perfectly linear.
+Knob defaults (user, non-expanded view readouts): Attack 0, Predelay 0, Chorus 0, Width 0, Decay 0 (Decay knob points straight up =
+no change; it's an offset from the IR's own decay). Decay min/max readouts to note during R9/R10.
+-> Every R1-R8 render is the raw IR with no adjusters: Auto Park's 28 ms delay is built into the IR.
