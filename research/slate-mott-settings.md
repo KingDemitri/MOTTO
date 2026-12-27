@@ -127,3 +127,18 @@ MO-TT capture list COMPLETE (Dec 26 2026): all three Quick Sets read, ranges rea
   have their own gain, LowEndGain/HighEndGain, 0 dB here). Render: no level dependence at all; -1.3 to -1.9 dB around 60-150 Hz,
   +0.7 dB near 30 Hz, flat above 300 Hz. So the band ends are NOT cut filters: they bound the processed region.
 - Re-rendered Quick Sets (OTT/HIP_HOP/VOX.wav) are bit-identical to B/C/D: MO-TT renders deterministically.
+
+## Factory preset study (53 presets, Dec 26 2026) - patterns only (no preset values in this repo)
+Crossover mapping corrected: Hz = 20 * 1000^v (matches OTT's 88.3 Hz / 2.50 kHz exactly; 20000 = band end Off).
+Timings % = 10 * 100^v. Ratio calibration points so far: downward knob 0 = 1:1, 0.4905 = 66.7:1, 0.5 = inf:1
+(Over OTT keeps OTT's ratios); upward knob 0 = 1:20 expander, 0.31889 = 1:1. Rest pending the Quick Set preset files.
+- Categories: Master 7, Bass 9, Instruments 12, Vocals 5, Drums 13, FX 7.
+- Detection RMS in 52 of 53 (Peak only in one master preset). Soft knee in most, hard in about 8. Timing: Classic mostly,
+  Smack on HIP HOP-derived presets (808, drum, master smack), Smooth on two airy/enhancer presets. Timings 28%-359%.
+- Families: OTT-derived (OTT thresholds/times, +5.2 dB input), HIP HOP-derived (its thresholds/times, 0 dB input), and custom.
+- +5.2 dB band input gain is the default habit; Clip On in about half (bass, drums, vocals, instruments) as character.
+- Crossovers mostly 90-250 Hz and 2-4.7 kHz; bass presets move the low crossover to 384-607 Hz with 48 dB/oct.
+- Band ends used as range limits: vocals 80-111 Hz to 14-17 kHz, some masters 30-60 Hz.
+- FX tricks: gating by setting the upward knob to its expander end (v=0) on mid/high bands; muting a band with -24 dB output;
+  stereo link 175% (crossed) on a hyper synth preset; per-band Amount 40% on a drum bus.
+MOTTO takeaways: same six categories; band ranges as a feature; gate/expander presets; clip as a tone tool; link > 100%.
