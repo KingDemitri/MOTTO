@@ -107,3 +107,8 @@ Check vs render C, 1 kHz at -80 dBFS: 49 dB below up-thr * (1-1/3) = +32.7 predi
 - Timing Style (Classic / Smooth / Smack) does NOT change the attack/release readouts -> the styles change the
   detector/envelope shape, not the nominal times.
 MO-TT capture list COMPLETE (Dec 26 2026): screenshots of all 3 Quick Sets, ranges, renders A-L.
+- Per-band Input Gain sliders: -24 to +24 dB (user, Dec 26 2026).
+- Timing Style (Classic/Smooth/Smack) does NOT change the attack/release readouts -> the styles change the
+  detector/envelope curve shape, not the times. Model them as envelope shapes on the same nominal times.
+
+MO-TT capture list COMPLETE (Dec 26 2026): all three Quick Sets read, ranges read, renders A-L measured.
