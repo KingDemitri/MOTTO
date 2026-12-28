@@ -40,3 +40,24 @@ Findings:
 - 2 Track: bigger head bump (+3.2 dB at 50 Hz FG456, +3.8 FG9), brighter top (+1.8..2.3 at 18k), less treble compression.
 - Linked Input +6 / Output -6 = identical at low level, saturation onset moves 6 dB lower (H3 -13 dB at 0 dBFS in).
 - Input range: max +18 dB (user readout, Dec 28 2026); linked Output mirrors it (-18 dB).
+
+## T8-T14 (Dec 28 2026). Same columns as above; 1 kHz H2/H3 now at -24 / -12 / -6 / 0 dBFS.
+| T8 Input +18 / Out -18 | -4.11 | -125/-55 -35/-13 -40/-10 -45/-10 | 100 Hz -12..0: -35/-13 -41/-11 -49/-10 | quiet sweep = T1 | 0 dBFS HF -19.9 -25.3 -26.8 |
+| T9 Bias High | +0.64 | -165/-99 -138/-54 -113/-49 -38/-25 | -111/-83 -87/-52 -40/-27 | ... 10k -0.9 15k -2.5 18k -3.3 | -6.2 -12.7 -16.3 |
+| T10 Bias Low | +0.75 | -141/-75 -119/-52 -110/-42 -37/-32 | -91/-53 -82/-43 -40/-39 | ... 5k +0.1 10k -2.4 15k -6.0 18k -7.8 | -2.5 -7.9 -11.0 |
+| T11 Bass Align -6 | +0.73 | = T1 | = T1 | 20 -12.8, 30 -8.3, 50 -2.1, 63 -1.4, 100 -0.4, rest = T1 | = T1 |
+| T12 Bass Align +3 | +0.74 | = T1 | = T1 | 20 -5.7, 30 0.0, 50 +3.1, 63 +2.6, 100 +0.9, rest = T1 | = T1 |
+- T8 (+18 drive): heavily saturated: H3 about -10 dB from -12 dBFS up, level squashed 4 dB at -12 dBFS even after the -18 output,
+  treble at 0 dBFS down 20-27 dB.
+- Bias High: much cleaner at low levels (H3 -99 vs -81 at -24 dBFS) but slightly darker and more treble loss when loud.
+  Bias Low: dirtier (H3 -42 vs -55 at -6 dBFS) and darker at low level (-7.8 dB at 18k) but less treble squash when loud.
+- Bass Alignment: a low shelf below ~100 Hz: -6 setting = about -5 dB at 20-30 Hz and -4 dB at 50 Hz vs T1; +3 = about +2.6 dB
+  at 30 Hz and +1.4 dB at 50 Hz. Nothing above 100 Hz changes.
+- Wow & flutter (1 kHz staircase, per 0.4 s step frequency + phase wobble inside each step): 0% = none at all;
+  25% = 0.022% frequency spread, 0.022 rad phase wobble; 100% = 0.044% spread, 0.091 rad wobble (about 14 microseconds of timing jitter
+  at 1 kHz). Flutter scales roughly linearly with the knob; even 100% is subtle (pro-machine territory).
+- Hiss (Noise Reduction -24 default): about -100 dBFS under signal; with Hiss Automute on, silence is fully muted (-160 dBFS).
+- CHECKS: T13 was meant to be the plugin defaults but its response and harmonics match T6 (2 Track + FG9) almost exactly, so it was
+  rendered on 2 Track / FG9 with default noise and wow settings. T14 matches T1 except it carries hiss like T13 (Noise Reduction
+  probably left at -24). Neither affects what they were for (hiss and wow).
+VTM study COMPLETE.
