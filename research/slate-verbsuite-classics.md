@@ -71,3 +71,15 @@ Level vs R1 in 10 ms frames (dB): R11 -15 -8 -4 -1 then 0; R12 -26 -20 -15 -13 -
    R12 -29.5 -20 -15.6 -12.6 -10.5 -8.7 -7.3 -6.0 -4.9 -4.0 -3.1 -2.3 -1.6 -0.9 -0.3 and R11 -18 -8.5 -4 -1.2. Knob value = ms.
    Tail untouched (T30 2.13 / 2.13 / 2.15 s). No level compensation: total energy -0.5 dB (40), -2.7 dB (150).
    Smoothed peak moves 33 -> 42 -> 135 ms; 50% energy point 102 -> 121 -> 196 ms.
+
+## Predelay, Width, Chorus adjusters (R13-R16 on A Plate)
+- Predelay 350 (max): a pure delay of exactly 350 ms (envelope cross-correlation lag 350.0 ms, onset 4.4 -> 354.4 ms),
+  no level change. Knob value = ms.
+- Width -6 / +6: mid untouched (-0.0 dB), side exactly -6.0 / +6.0 dB. L/R correlation 0.00 -> +0.60 / -0.60.
+  No level compensation (total energy -2.0 / +4.0 dB).
+- Chorus 100 (max): the reverb is turned down to about 0.75 (-2.5 dB) and a new component about as loud as the original
+  reverb is added, almost purely as SIDE (left and right opposite polarity, correlation -0.95), starting a little later
+  (10% energy at 41 ms vs 28 ms). Result: mid -2.2 dB, side +3.9 dB, total +1.8 dB. Modulation depth too small to show
+  on the sweep with a 8192-point STFT (spread unchanged at 51 Hz).
+- Renders of the same patch exported separately line up sample for sample (R15 - R1 = exactly the side change), so the
+  time variation is deterministic from playback start; only hits at different times differ.
