@@ -2,8 +2,8 @@ import soundfile as sf, numpy as np, sys
 SR=48000
 o,_=sf.read('/home/claude/out/MOTTO test signal.wav')
 def lag(x):
-    s=int(116.2*SR); e=s+SR*4
-    c=np.correlate(x[s:e+400,0],o[s:e,0],'valid'); return int(np.argmax(c))
+    # latency from the impulse at 0.5 s (the drum-loop cross-correlation hit its search edge on 2-track renders)
+    s=int(0.5*SR); return int(np.argmax(np.abs(x[s:s+4800,0])))
 def harm(seg,f,n=6):
     t=np.arange(len(seg))/SR; out=[]
     for k in range(1,n+1):

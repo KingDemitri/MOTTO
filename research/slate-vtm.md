@@ -19,3 +19,23 @@ Base for T1-T12: Noise Reduction -80 dB, Wow & Flutter 0%, everything else defau
 - At 0 dBFS the highs saturate: 8k -2.0, 10k -3.9, 12k -6.1, 15k -9.6, 18k -12.9 dB (tape HF compression); the 8 kHz
   staircase loses 1.7-2 dB at -3/0 dBFS.
 - Drum loop: RMS +0.9 dB, peak -4.1 dBFS (input -3.0).
+
+## T2-T7 (Dec 28 2026). All have zero latency (impulse peak at sample 0).
+Columns: gain at -12 dBFS (1 kHz); 1 kHz H2/H3 dB re fundamental at -12 / -6 / 0 dBFS; 100 Hz H2/H3 at -6 / 0;
+quiet sweep (-40 dBFS) at 20 30 50 63 100 1k 5k 10k 15k 18k Hz; 0 dBFS sweep at 10k 15k 18k; drum loop RMS change / peak.
+| T1 16tr FG456 30 | +0.74 | -125/-59 -125/-55 -37/-27 | -93/-51 -40/-31 | -7.9 -2.6 +1.7 +1.6 +0.7 +0.7 +0.6 -0.6 -2.2 -2.9 | -3.9 -9.6 -12.9 | +0.9 / -4.1 |
+| T2 16tr 15 ips | +1.33 | -143/-59 -122/-45 -34/-22 | -100/-47 -33/-19 | -0.2 +2.6 +2.0 +2.1 +1.9 +1.3 +1.0 +0.7 +0.3 -0.3 | -5.8 -11.3 -14.1 | +1.9 / -3.0 |
+| T3 16tr FG9 | +0.47 | -117/-51 -109/-42 -42/-43 | -80/-40 -41/-47 | -7.3 -2.7 +0.6 +0.3 +0.1 +0.4 +0.5 +1.5 +2.6 +2.7 | -2.5 -5.9 -8.1 | +0.3 / -2.9 |
+| T4 2tr FG456 30 | +0.77 | -52/-49 -51/-40 -23/-25 | -50/-40 -24/-27 | -7.0 +1.9 +3.2 +1.0 +0.6 +0.7 +0.1 +0.4 +1.6 +1.8 | -2.8 -5.1 -7.1 | +1.9 / -2.6 |
+| T5 2tr 15 ips | +1.23 | -54/-51 -55/-44 -21/-22 | -53/-43 -20/-22 | -2.8 +2.4 +1.4 +1.6 +1.2 +1.1 +0.9 +0.6 +0.5 +0.1 | -3.0 -7.1 -11.7 | +1.0 / -2.6 |
+| T6 2tr FG9 | +1.42 | -69/-62 -58/-48 -37/-28 | -58/-52 -36/-28 | -5.1 +3.0 +3.8 +1.7 +1.6 +1.4 +0.6 +0.5 +1.9 +2.3 | -2.1 -3.7 -4.8 | +2.5 / -1.5 |
+| T7 16tr In +6 / Out -6 (linked) | +0.80 | -125/-55 -37/-27 -35/-13 | -40/-31 -35/-13 | identical to T1 | -8.3 -13.9 -17.2 | +0.9 / -4.2 |
+Findings:
+- 16 Track is odd-harmonic only until 0 dBFS (H2 below -120 dB), then H2 appears. 2 Track carries a steady 2nd harmonic around
+  -50 dB at EVERY level (-52 at -12 dBFS): the 2-track's character is even-harmonic colour, not just more drive.
+- 15 ips: no low cut (20 Hz -0.2 vs -7.9 at 30 ips), a broader low lift (+2 dB 30-100 Hz), +1.3 dB more level, more distortion
+  (H3 -45 vs -55 at -6 dBFS) and stronger treble compression when loud.
+- FG9 (16 Track): more H3 at moderate levels (-51 / -42) but LESS at 0 dBFS (-43 vs -27): softer onset, more headroom;
+  brighter top (+2.7 dB at 18k) and much less treble compression when loud (-8 vs -13 dB at 18k).
+- 2 Track: bigger head bump (+3.2 dB at 50 Hz FG456, +3.8 FG9), brighter top (+1.8..2.3 at 18k), less treble compression.
+- Linked Input +6 / Output -6 = identical at low level, saturation onset moves 6 dB lower (H3 -13 dB at 0 dBFS in).
