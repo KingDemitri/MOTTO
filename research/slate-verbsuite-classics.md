@@ -99,3 +99,9 @@ R22 FG-3500 Swept Rvrb. "Hi Hat Breath" (76 ms): starts at 2.7 ms, decays ~60 ms
     (sides in opposite polarity); spectral centroid sweeps 6.5 kHz -> 2.1 kHz -> 0.6 kHz over 80 ms (a filter sweeping down
     through the decay; later readings are at -55 dB or below and unreliable).
 Big halls build up: the biggest peak arrives 100-330 ms in (Large Hall 168, Large Church 326, Silica Beads 207), unlike plates/rooms.
+
+R23 FG-16X Non-Lin "Medium" (379 ms): a GATED shape. 10 ms frames (dB re peak): rises within 10-20 ms (-52, -14, -9),
+    holds near full level for ~200 ms with a gentle slope (0 to -5 dB), then falls about 45 dB between ~230 and ~380 ms
+    (~300 dB/s), then a slower residue to -106 dB by 540 ms. Dual mono (left-only impulse: right silent), L/R corr -0.01.
+    Full bandwidth (4k -3, 8k -5, 11k -6, 14k -9 dB). Other 16X Non-Lin: Dark Init 325 ms, Long 409, Short 262.
+VerbSuite study COMPLETE (23 renders, every adjuster mapped). Capture list checked: units, types, ranges, defaults, all adjusters.
