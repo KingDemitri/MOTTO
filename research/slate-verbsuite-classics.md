@@ -52,3 +52,15 @@ R8 FG-6000 Halls "Cncrt. Piano" (display 1.39 s): first 19.6 ms, peak 47 ms, T30
    500 2.01 / 1k 1.75 / 2k 1.58 / 4k 1.44 / 8k 1.26 s. Full stereo spread (left-only -> R at -0.1 dB), correlation -0.08.
    Bandwidth 8k -9 / 11k -12 / 14k -15 / 18-22k -24 dB: full range with a gentle roll-off (between the 480 and the 224).
 Summary table also in the My VSTS project, claude/reverb-delay-reference-notes.md (Dec 27 2026).
+
+## Decay adjuster (R9 = min, R10 = max, on A Plate; Dec 27 2026)
+Readouts: Decay knob runs 25% (display 468 ms) to 130% (display 2.43 s); default "0" = 100% (1.87 s). Display = base x %.
+Measured T30 by octave 63 Hz..8 kHz: R1 1.37 1.41 1.60 1.80 2.03 2.12 2.15 2.16 | R9 0.41 0.45 0.38 0.44 0.47 0.47 0.48 0.47 |
+R10 1.65 1.82 2.05 2.42 2.81 2.92 3.01 3.05 s.
+-> Not a time stretch: the IR is multiplied by an exponential envelope, which adds the SAME decay rate (dB/s) to every band.
+   Rate change: 25% -> about +100 dB/s in every band (tilt flattens: all bands ~0.45 s); 130% -> about -7.4..-8.1 dB/s
+   (tilt grows: lows x1.2, highs x1.4). Fits delta(dB/s) = 60/(D*p) - 60/D with D = displayed decay (1.87 s), p = knob fraction.
+   Early timing unchanged (first energy 4.4 ms, peak 28.3 ms in all three). Level: total energy -1.8 dB at 25% (first 30 ms
+   +3.3 dB: partial loudness compensation), -0.6 dB at 130%.
+For our reverb: a decay control that adds a fixed rate across bands keeps the patch's early sound; at short settings it erases
+the band tilt, so per-band damping should be a separate control.
