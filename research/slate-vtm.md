@@ -39,3 +39,4 @@ Findings:
   brighter top (+2.7 dB at 18k) and much less treble compression when loud (-8 vs -13 dB at 18k).
 - 2 Track: bigger head bump (+3.2 dB at 50 Hz FG456, +3.8 FG9), brighter top (+1.8..2.3 at 18k), less treble compression.
 - Linked Input +6 / Output -6 = identical at low level, saturation onset moves 6 dB lower (H3 -13 dB at 0 dBFS in).
+- Input range: max +18 dB (user readout, Dec 28 2026); linked Output mirrors it (-18 dB).
