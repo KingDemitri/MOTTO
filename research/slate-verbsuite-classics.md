@@ -47,3 +47,8 @@ BANDWIDTH (spectrum of the first 0.5 s of tail, relative to 500 Hz-2 kHz):
    FG-480 A Plate: 8 kHz -3, 11-14 kHz -4/-5, 18-22 kHz -10 dB (full range).  FG-480 Auto Park: -6 / -8 / -9 / -15 (gentle roll-off).
    FG-224 all three: 8-11 kHz -10/-11, then a brick wall: -45 to -69 dB above 11 kHz. The 224 reverb is band-limited to ~10 kHz
    (the original ran at a low sample rate), while the 480 goes to ~20 kHz. Key character difference to reproduce.
+
+R8 FG-6000 Halls "Cncrt. Piano" (display 1.39 s): first 19.6 ms, peak 47 ms, T30 1.77 s; 63 Hz 1.73 / 125 1.89 / 250 2.02 /
+   500 2.01 / 1k 1.75 / 2k 1.58 / 4k 1.44 / 8k 1.26 s. Full stereo spread (left-only -> R at -0.1 dB), correlation -0.08.
+   Bandwidth 8k -9 / 11k -12 / 14k -15 / 18-22k -24 dB: full range with a gentle roll-off (between the 480 and the 224).
+Summary table also in the My VSTS project, claude/reverb-delay-reference-notes.md (Dec 27 2026).
