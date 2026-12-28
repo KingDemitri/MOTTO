@@ -17,3 +17,6 @@ frequency; Q 100 = a needle-thin rotation.
 - SECOND ORDER off = a 1st-order allpass centred on Frequency (90 degrees there) but with inverted polarity: phase runs from
   +180 at DC through +90 at f0 to 0 at Nyquist (the standard first-order allpass runs 0 -> -180; X-Phase's = minus it).
 - So a "Frequency" is the 180-degree point (2nd order) or 90-degree point (1st order); Q is the standard filter Q.
+- Delay is whole samples only, no interpolation: X7a (display 2 samples) = exactly 2 samples, a clean single 1.0 at sample 2;
+  X7b (display "1 ms / 48 samples") = exactly 49 samples, so the readout can be one sample off. Magnitude untouched.
+  Our fixer needs sub-sample (fractional) delay to follow lags like Shade's +-0.5 ms sweep, which X-Phase can't do.
