@@ -64,3 +64,10 @@ R10 1.65 1.82 2.05 2.42 2.81 2.92 3.01 3.05 s.
    +3.3 dB: partial loudness compensation), -0.6 dB at 130%.
 For our reverb: a decay control that adds a fixed rate across bands keeps the patch's early sound; at short settings it erases
 the band tilt, so per-band damping should be a separate control.
+
+## Attack adjuster (R11 = 40, R12 = 150 = max, on A Plate; 0 = default = min = R1)
+Level vs R1 in 10 ms frames (dB): R11 -15 -8 -4 -1 then 0; R12 -26 -20 -15 -13 -10 -8 -8 -6 -5 -4 -3 -3 -2 -1 then 0 at 150 ms.
+-> Attack = a straight-line AMPLITUDE fade-in over Attack ms (gain t/T): predicted 20log10(t/T) at frame centres gives
+   R12 -29.5 -20 -15.6 -12.6 -10.5 -8.7 -7.3 -6.0 -4.9 -4.0 -3.1 -2.3 -1.6 -0.9 -0.3 and R11 -18 -8.5 -4 -1.2. Knob value = ms.
+   Tail untouched (T30 2.13 / 2.13 / 2.15 s). No level compensation: total energy -0.5 dB (40), -2.7 dB (150).
+   Smoothed peak moves 33 -> 42 -> 135 ms; 50% energy point 102 -> 121 -> 196 ms.
