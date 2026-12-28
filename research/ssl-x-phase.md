@@ -20,3 +20,6 @@ frequency; Q 100 = a needle-thin rotation.
 - Delay is whole samples only, no interpolation: X7a (display 2 samples) = exactly 2 samples, a clean single 1.0 at sample 2;
   X7b (display "1 ms / 48 samples") = exactly 49 samples, so the readout can be one sample off. Magnitude untouched.
   Our fixer needs sub-sample (fractional) delay to follow lags like Shade's +-0.5 ms sweep, which X-Phase can't do.
+- X8 polarity: the default allpass curve plus exactly 180 degrees on both sides (first sample -0.951).
+- X9 Link off, right Allpass off: left = default 500 Hz / Q 1.3 curve; right = bit-exact pass-through (phase 0, first sample 1.000).
+X-Phase study COMPLETE. Summary also in the My VSTS project, claude/phase-fixer-notes.md.
