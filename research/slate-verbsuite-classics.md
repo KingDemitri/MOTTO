@@ -83,3 +83,19 @@ Level vs R1 in 10 ms frames (dB): R11 -15 -8 -4 -1 then 0; R12 -26 -20 -15 -13 -
   on the sweep with a 8192-point STFT (spread unchanged at 51 Hz).
 - Renders of the same patch exported separately line up sample for sample (R15 - R1 = exactly the side change), so the
   time variation is deterministic from playback start; only hits at different times differ.
+
+## Extra patches (Dec 27 2026)
+R17 FG-480 Ambiences "Ambient Hall" (1.88 s): first energy 88 ms (a long gap), peak 106 ms; T30 ~2.1-2.2 s flat to 2k, 4k 1.79, 8k 1.48.
+    L/R correlation +0.26 (the only 480 patch with clearly correlated sides). Peak +2.4 dBFS.
+R18 FG-480 "Auto Park" with Decay 50% (display 1.73 s): T30 2.21 2.30 2.24 2.25 2.26 2.14 2.01 1.76 s.
+    Decay rule check (delta = 60/(D p) - 60/D, D 3.44, p 0.503 -> +17.2 dB/s): predicts 2.12 / 2.09 (1k) / 1.65 (8k) s,
+    measured 2.21 / 2.26 / 1.76 -> rule holds within about 8% on a hall too.
+R19 FG-480 Halls "Large Church" (4.80 s): first 42 ms, biggest peak LATE at 326 ms (slow build-up); T30 5.37 s;
+    6.09 5.96 5.90 5.22 4.33 3.32 2.47 1.89 s (very strong bass-to-treble tilt). Peak +5.6 dBFS (hot patch).
+R20 FG-480 Halls "Large Hall" (2.49 s): first 36 ms, peak 168 ms (build-up); T30 2.48 s; 2.64 2.79 2.72 2.59 2.38 2.17 1.90 1.64 s.
+R21 FG-480 Wild Spaces "Silica Beads" (3.65 s): INVERTED tilt: 1.34 1.39 1.45 1.59 2.10 2.79 3.48 3.88 s (treble outlasts bass).
+    Swells for ~200 ms (10 ms frames rise from -34 to 0 dB between 30 and 200 ms); spectral centroid 7-8 kHz (glassy).
+R22 FG-3500 Swept Rvrb. "Hi Hat Breath" (76 ms): starts at 2.7 ms, decays ~60 ms (about -55 dB in 100 ms), L/R correlation -0.80
+    (sides in opposite polarity); spectral centroid sweeps 6.5 kHz -> 2.1 kHz -> 0.6 kHz over 80 ms (a filter sweeping down
+    through the decay; later readings are at -55 dB or below and unreliable).
+Big halls build up: the biggest peak arrives 100-330 ms in (Large Hall 168, Large Church 326, Silica Beads 207), unlike plates/rooms.
