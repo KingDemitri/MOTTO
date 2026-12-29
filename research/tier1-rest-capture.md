@@ -39,3 +39,10 @@ C8 (master threshold -30, every band depth at its deepest = -12 dB) / C9 (C8 + b
 - Timing (attack 5 ms, release 20 ms defaults): full cut within about 15-20 ms (5 ms frames -1 -7 -10 -11 -12), recovers within ~40 ms.
 - Drum loop: RMS -6.4 dB, crest 16.0 -> 21.3 (C9 -8.7 / 22.6).
 Multi Band study done.
+Digicrush D1-D5 (MOTTO test signal; noise+distortion on the 1 kHz staircase, dB re the tone, at -60/-48/-36/-24/-12/0 dBFS):
+- D1 default: bit-transparent (max difference 0).
+- 8 bits, all modes: about -45 to -50 dB at 0 dBFS, rising ~12 dB per 12 dB quieter (fixed noise floor of 8-bit quantisation).
+- Destroy: -6 -6 -13 -24 -38 -49; silence becomes -48 dBFS noise; a -60 dBFS tone reads +13.9 dB (it lands on the steps).
+- Smooth: +10 +2 -12 -25 -35 -47; silence stays silent (no idle noise).
+- Gate: mutes below about -50 dBFS (-60 tone gone, -48 at -6.2 dB), silence silent; -15 -29 -39 -50 above.
+- Noisy: +14 +3 -9 -21 -33 -45; silence becomes -48 dBFS noise (dithered).
