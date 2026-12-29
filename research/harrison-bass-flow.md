@@ -12,3 +12,15 @@ Dec 29 2026. Test file: Sub test signal.wav.
 - B and C nodes drag freely: vertical = Gain, horizontal = position along the harmonic ruler (C can go past harmonic 16), scroll = Q;
   tooltip shows gain and Q only (no harmonic number). BELL off = shelf: Body becomes a low shelf, Clarity a high shelf, Q greyed out.
   Q 10 = narrow peak on one harmonic; Q 0.1-0.6 = broad tilt across many harmonics.
+## Results B0-B10 (Dec 29 2026)
+- B0 (all off) and B1 (defaults) are bit-identical to the input: defaults are neutral, zero latency.
+- Bass Character IS a pitch-tracking harmonic EQ. Body +12 (on harmonic 1): every steady tone from 40 to 120 Hz gets exactly +12.0 dB
+  on its fundamental; 160, 240, 320 Hz get nothing (tracking range ends between 120 and 160 Hz). On the 110 Hz saw: harmonics 1-12
+  +12.0 +7.1 +4.2 +2.7 +1.9 +1.4 +1.0 ... (Q 1 bell measured in harmonic numbers). Level-independent up to -8 dBFS (+11.2), +8.1 at 0 dBFS.
+  Odd quirk: the 80 Hz tone got +19.9 (B2) / +13.6 (B10), about 7.9 / 6.4 dB more than the others; cause unknown.
+- Clarity +12 on harmonic 5 (Q 1): saw harmonics +1.9 +5.4 +8.7 +11.2 +12.0 +11.4 +10.3 +9.1 +8.0 +7.1 +6.3 +5.7.
+  Q 10: only harmonic 5 (+12.0; neighbours +2.1 / +2.8). Shelf (BELL off): rises from harmonic 3 to +11.9 by harmonic 12.
+- C dragged to harmonic 2 (+12): h2 +12.0, h1 +7.0, h3 +9.8.
+- B6 / B7 (compressor) changed nothing: probably Depth set to 0 dB (empty bar) rather than its deepest. To redo with Depth fully down.
+- Chorus (B8 default, B9 max): output stays mono (L/R correlation 1.00); combing against the dry. The detailed numbers are unreliable
+  (the latency finder can't lock onto a modulated signal).
