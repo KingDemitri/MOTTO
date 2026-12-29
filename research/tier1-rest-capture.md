@@ -10,3 +10,7 @@ Anti Aliasing on/off + Freq -100..+100%, Anti Images on/off + Freq -100..+100%, 
 Later if time: Slate FG-73, FG-76, Hollywood, London, New York (preamps), FG-116 Vintage, FG-Dynamics, SD-3A (compressors).
 Not installed: Gate:Classic, Gate:Drums, Transient Shaper, Harrison DeNoiser.
 - The user owns oeksound soothe2 (not part of the Slate subscription): study any time after Jan 3, for the tone shaper / resonance taming and MOTTO spectral ideas.
+MPC renders P1-P3 (Dec 29): almost untouched. P1 within 0.0003 of the input; P2 / P3 differ only on the loudest moments
+(100 Hz staircase near 0 dBFS, top of the 0 dBFS sweep), by -58 dB at most (P3). Every level/sweep/pink/loop measure is unchanged.
+-> its threshold sits near 0 dBFS and the band sliders set depth only (Bass Flow's version had Sensitivity to lower it). Trim
+probably drives the detector: re-render with Trim at max (P4).
