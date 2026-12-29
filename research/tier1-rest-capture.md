@@ -27,3 +27,7 @@ P5 (left handle = threshold, at its minimum -60; sliders -24, knee 1, trim 0). M
   waveform). On a level drop it lets ~15 dB back for ~30 ms then returns to full cut (release about 30-40 ms).
 - Drum loop: RMS -17.6 dB, crest 16.0 -> 23.3 dB (body cut, transient edges pass). 1-sample latency.
 MPC study done.
+Multi Band Compressor C1-C7 (Dec 29): no gain change in any render (every tone, sweep and the drum loop exactly 0.0 dB), although the
+signal path is active (3rd-harmonic floor changes from about -150 to -198 dB: crossover processing). Even with master threshold
+about -30 and band 2 at -20 (C3) or +20 (C4), Expand on, knee min, attack 0.2 ms / release 200 ms. Something else gates the
+compression (Lightning / Sum menus?). Not resolved; low priority.
