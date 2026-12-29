@@ -46,3 +46,12 @@ Digicrush D1-D5 (MOTTO test signal; noise+distortion on the 1 kHz staircase, dB 
 - Smooth: +10 +2 -12 -25 -35 -47; silence stays silent (no idle noise).
 - Gate: mutes below about -50 dBFS (-60 tone gone, -48 at -6.2 dB), silence silent; -15 -29 -39 -50 above.
 - Noisy: +14 +3 -9 -21 -33 -45; silence becomes -48 dBFS noise (dithered).
+Digicrush D6-D10:
+- Downsample is sample-and-hold with no smoothing by default: a 1 kHz tone at 8 kHz rate gives images at 7k / 9k (-17 / -19 dB),
+  15k / 17k (-22 / -23), 23k (-24): the zero-order-hold sinc roll-off. An 8 kHz input folds to DC (removed).
+- Anti Aliasing on (D7): the input is low-passed before decimation; images unchanged (they come from the hold).
+- Anti Images on (D8): a reconstruction filter after: images drop to -48 (7k) / -66 (9k) dB, the rest gone.
+- Jitter 100% (D9): random timing error added: noise sidebands near the tone (strongest -28 dB) and an 8 kHz tone smeared into noise.
+- Overload 100% (D10, no downsample): hard clipping into a near-square: odd harmonics 3k -10, 5k -14, 7k -18, 9k -20 dB (a square is
+  -9.5 / -14 / -17 / -19); output pulled way down (drum loop peak -28 dBFS, RMS -9 dB): heavy clip with automatic level drop.
+Digicrush study done.
