@@ -31,3 +31,11 @@ Multi Band Compressor C1-C7 (Dec 29): no gain change in any render (every tone, 
 signal path is active (3rd-harmonic floor changes from about -150 to -198 dB: crossover processing). Even with master threshold
 about -30 and band 2 at -20 (C3) or +20 (C4), Expand on, knee min, attack 0.2 ms / release 200 ms. Something else gates the
 compression (Lightning / Sum menus?). Not resolved; low priority.
+C8 (master threshold -30, every band depth at its deepest = -12 dB) / C9 (C8 + band 2 slider -20):
+- Same "depth" engine as MPC: above threshold + knee each band is cut by a fixed amount = depth (here -12.0 dB at every frequency).
+  Knee 12: 1 kHz -3.0 at -24 dBFS, -10.6 at -18, -12.0 from -12 up (100 Hz -2.0 / -7.8 / -12.0; 8 kHz -3.8 / -12.0 / -12.0).
+- The band slider is a per-band THRESHOLD OFFSET: band 2 (100-500 Hz) at -20 starts cutting 20 dB earlier (quiet -40 dBFS sweep:
+  200-500 Hz -8 dB, 100 Hz -3.5 at the crossover, other bands untouched).
+- Timing (attack 5 ms, release 20 ms defaults): full cut within about 15-20 ms (5 ms frames -1 -7 -10 -11 -12), recovers within ~40 ms.
+- Drum loop: RMS -6.4 dB, crest 16.0 -> 21.3 (C9 -8.7 / 22.6).
+Multi Band study done.
