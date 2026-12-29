@@ -24,3 +24,7 @@ Dec 29 2026. Test file: Sub test signal.wav.
 - B6 / B7 (compressor) changed nothing: probably Depth set to 0 dB (empty bar) rather than its deepest. To redo with Depth fully down.
 - Chorus (B8 default, B9 max): output stays mono (L/R correlation 1.00); combing against the dry. The detailed numbers are unreliable
   (the latency finder can't lock onto a modulated signal).
+- Redo (Depth bars fully down, Sensitivity +24): the spectral compressor only acts on loud material. 100 Hz staircase untouched up to
+  -16 dBFS; B6 (knee 15, release 20 ms): -2.1 dB at -8 dBFS, -12.4 at 0 dBFS. B7 (knee 1, release 10 ms): -15.2 at -8, -21.8 at 0.
+  -12 dBFS steady tones untouched. Drum + bass loop: RMS -4.5 dB, crest 10.3 -> 14.6 dB in B7 (bass body pulled down, kick peaks pass).
+  The knee width matters a lot: knee 15 dB starts gently, knee 1 bites hard right at threshold. Bass Flow study COMPLETE.
