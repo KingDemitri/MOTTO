@@ -18,3 +18,7 @@ Renders: S1 default; S2-S5 band 1-4 alone at +12; S6 Drive max; S7 Compress 100%
 - Mix 50%: dry turned down 6 dB, sub unchanged (wet stays full up to 50%).
 - S10 / S11: S10 cuts the whole output more the higher the frequency (40 Hz -17 dB ... 320 Hz -71 dB); S11 mutes everything
   (-110 dB and below). Setting values needed to interpret.
+- S10 = high filter cut-off at its minimum (0.02 kHz), low filter at 0.01 kHz: a low-pass on the WHOLE output (dry and sub) at 20 Hz,
+  falling about 18 dB per octave (40 Hz -17, 80 -35, 160 -53, 320 -71 dB): a 3rd-order slope.
+- S11 = low filter cut-off pushed to the top (~15-22 kHz): a high-pass that removes everything (-110 dB and below).
+  So the top range bar = output high-pass and low-pass filters on everything, not a trigger range. SubGen study COMPLETE.
