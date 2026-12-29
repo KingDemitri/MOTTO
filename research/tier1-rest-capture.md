@@ -14,3 +14,7 @@ MPC renders P1-P3 (Dec 29): almost untouched. P1 within 0.0003 of the input; P2 
 (100 Hz staircase near 0 dBFS, top of the 0 dBFS sweep), by -58 dB at most (P3). Every level/sweep/pink/loop measure is unchanged.
 -> its threshold sits near 0 dBFS and the band sliders set depth only (Bass Flow's version had Sensitivity to lower it). Trim
 probably drives the detector: re-render with Trim at max (P4).
+P4 (P2 + Trim max): Trim = a plain +10.0 dB gain (max +10 dB). Still no compression anywhere: every tone, sweep, pink-noise level
+and the drum loop is exactly the input +10 dB, even with peaks above 0 dBFS. With these controls the MPC does not compress the
+test signal; whatever sets its sensitivity isn't on the main panel (gear menu?). Low priority: Bass Flow's version of the engine
+is already measured.
