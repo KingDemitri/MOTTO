@@ -26,3 +26,15 @@ Defaults (user readouts): HPF 15.0 Hz, LPF 30.0 kHz, Amount 50%.
   at Mix 100% with the filters wide open; they need Mix below 100% (and a band for Split) -> extra renders L14-L16.
 - Mix ~50%: gains blend to +2.8 / +1.7 / +1.1 dB at -12 / -6 / 0 dBFS (parallel compression).
 - AUTO: adds about +4.5 dB at Amount 50 (static, not dynamic).
+
+## L14-L16 (Mix ~50%)
+- L14 Scoop + Mix 50: below threshold the dry and the inverted wet cancel (1 kHz -36.6 dB; the cancellation is weaker at the
+  extremes, -4.7 dB at 20 Hz and -43 dB at 18 kHz, because the wet passes the 15 Hz / 30 kHz filters). Above threshold the wet is
+  turned down, so what remains is "dry minus compressed": only the part the compressor removed comes through (-4.2 / -2.2 /
+  -1.3 dB at -12 / -6 / 0 dBFS). Scoop + parallel = a transient / loudness extractor. The +6 dB output gain applies after the mix.
+- L15 Split + Mix 50, HPF 200 / LPF 5k: quiet signals pass flat (+0.3 dB). Loud signals are compressed only inside the band:
+  0 dBFS sweep 100 Hz -1.0, 200 -3.1, 500 -9.2, 1k -13.7, 2k -9.5, 5k -3.1, 10k -0.8. Split = band-only compression; everything
+  outside HPF..LPF stays dry. A one-band multiband.
+- L16 Scoop + Split + Mix 50, same band: quiet about -1 dB flat; loud signals carved deeper in the band (1 kHz -24.5 dB at 0 dBFS),
+  like a dynamic EQ cut that only acts on loud parts of the band.
+LMC+ study COMPLETE.
