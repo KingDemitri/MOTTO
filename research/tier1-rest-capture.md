@@ -18,3 +18,12 @@ P4 (P2 + Trim max): Trim = a plain +10.0 dB gain (max +10 dB). Still no compress
 and the drum loop is exactly the input +10 dB, even with peaks above 0 dBFS. With these controls the MPC does not compress the
 test signal; whatever sets its sensitivity isn't on the main panel (gear menu?). Low priority: Bass Flow's version of the engine
 is already measured.
+P5 (left handle = threshold, at its minimum -60; sliders -24, knee 1, trim 0). MPC finally acts:
+- Below about -60 dBFS nothing; by -50 a tone is cut ~21 dB and from -40 up it is cut by a FIXED ~23.3 dB at 100 Hz and 1 kHz
+  (-18.3 at 8 kHz): the sliders set a maximum cut ("depth"), not a ratio. Above threshold + knee the band simply sits at -depth,
+  so it behaves like a dynamic EQ / ducker, not a ratio compressor.
+- Cut vs frequency (sweeps, same at -40/-12/0 dBFS): 20 Hz -11, 40 -21, 60-1k -22.5..-23.5, 2k -22.9, 4k -21.6, 8k -18.2, 15k -11.3.
+- Timing: cut applies within the first 5 ms (1 kHz, 8 kHz); at 100 Hz the gain ripples +-5 dB for ~50 ms (detector follows the
+  waveform). On a level drop it lets ~15 dB back for ~30 ms then returns to full cut (release about 30-40 ms).
+- Drum loop: RMS -17.6 dB, crest 16.0 -> 23.3 dB (body cut, transient edges pass). 1-sample latency.
+MPC study done.
