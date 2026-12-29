@@ -9,3 +9,6 @@ Dec 29 2026. Test file: Sub test signal.wav.
 - Equalizer: HP (A), 5 bells (50, 150, 460 Hz, 1.5k, 5k, Q 3), LP (B), +-9 dB display; Output trim +-15 dB; RTA with Decay
   0-60 dB/s (default 30) and Length.
 - Master: polarity, Input and Output +-24 dB, Routing order Chorus > Bass Character > Compressor > Equalizer (reorderable), Solo/Listen.
+- B and C nodes drag freely: vertical = Gain, horizontal = position along the harmonic ruler (C can go past harmonic 16), scroll = Q;
+  tooltip shows gain and Q only (no harmonic number). BELL off = shelf: Body becomes a low shelf, Clarity a high shelf, Q greyed out.
+  Q 10 = narrow peak on one harmonic; Q 0.1-0.6 = broad tilt across many harmonics.
