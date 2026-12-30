@@ -7,3 +7,4 @@ VM AirEQ Earth: Earth gain -18..+18 with on button; LoCut switch, Freq 5 Hz-10 k
 Harrison Mastering EQ: Trim, HPF and LPF with slope menus (6 dB default), RTA, +-4 dB display; bands added on the graph (to confirm).
 X-DynEQ v1.2.1: 4 nodes (about 40 Hz, 200 Hz, 2 kHz, 10 kHz), Processing SERIES, View +-20, Phase, Step, FFT, Top Graph IN/OUT,
 Focus STEREO, Phase OFF, Input / Output +-36 dB, Scale 100%, HQ.
+Harrison Mastering EQ HM1 (Dec 30): no EQ curve in the render at all: flat +6.0 dB at every frequency, zero phase change, delayed by exactly 12000 samples (250 ms, not compensated by FL). The drawn curve did not reach the export. Dropped (low priority).
