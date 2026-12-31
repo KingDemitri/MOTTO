@@ -20,3 +20,12 @@ minimum phase (no pre-ringing: -48 dB; 99.8% of the energy in the first ms). The
 - Timing: on a -50 -> -10 dBFS 8 kHz jump the full cut lands within 5-10 ms and lets go within ~20-40 ms (fast de-esser-like).
 - Mix ~50: about half the cut. Auto Gain: a fixed +6.5 dB of HF make-up when quiet (a static high boost) on top of the same cut.
 - Adds a little 3rd harmonic at 1 kHz full scale (-49..-56 dB).
+
+## Fusion Violet EQ VE1-VE9 (Dec 31 2026, tone track). Zero latency, perfectly linear (no harmonics, no level dependence).
+- Default: flat, except a slight built-in air lift: +0.1 at 5k, +0.3 at 12k, +0.5 dB at 16-20k.
+- Low shelf is very broad and gentle (the freq label is where it reaches near full gain, not the -3 dB point):
+  +9 @ 30 Hz: 20 Hz +9.2, 50 +8.0, 100 +5.5, 200 +2.6, 500 +0.4. +9 @ 90 Hz: flat +9.4 up to 100, 200 +8.4, 500 +5.3, 1k +2.1.
+  -9 @ 50 Hz mirrors it exactly (20 Hz -9.4, 100 -7.3, 200 -4.4, 500 -1.1).
+- High shelf just as broad: +9 @ 8 kHz: 1k +1.2, 2k +3.5, 5k +7.3, 10k +8.9, 20k +9.8. +9 @ 20 kHz: 2k +1.0, 5k +3.9, 10k +6.9, 20k +9.0.
+- FAT: no measurable change in VE7 (low +9 @ 50 + high +9 @ 12k is just the two shelves added).
+- HPF 30: 20 Hz -11, 30 -3.0, 40 -0.7. HPF 50: 20 Hz -24, 30 -13.5, 40 -6.8, 50 -3.0. About 18 dB/oct, -3 dB at the marked frequency.
