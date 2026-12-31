@@ -41,3 +41,7 @@ minimum phase (no pre-ringing: -48 dB; 99.8% of the energy in the first ms). The
 X-DynEQ menus (screenshots): Processing SERIES / PARALLEL; View +-20 / 12 / 10 / 6 (display only); Top Graph INPUT / EXT S/C / OUTPUT /
 IN/OUT / EXT/OUT; Focus OFF / STEREO / LEFT / RIGHT / MID / SIDE; Phase OFF / polarity / L-polarity / R-polarity; Scale -200..+200%
 (scales every band's gain; negative = inverted curve); Input / Output +-36 dB; HQ.
+X-DynEQ band panel: filter types Classic Sym., Classic Asym., Proport. 1/2/3, ConstQ Asym., ConstQ AsymR, ConstQ Inverted, ConstQ New.
+Freq / Gain / Q (+ note name). Dynamics: T/Hold -60..0 dB (Auto default), Ratio 1-20:1 (3:1), Knee % (50), Range -20..+20 dB (defaults to
+minus the gain, so loud passages pull the band back to flat; the second curve on the display shows the fully-moved state), Attack 0.5-500 ms
+and Release 5-5000 ms (Auto; turning Auto off shows 10 / 50 ms), Hold, Mode Cmp / Exp, S/C Internal or another band, S/C Listen, Chan.
