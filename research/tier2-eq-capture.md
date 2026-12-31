@@ -38,3 +38,6 @@ minimum phase (no pre-ringing: -48 dB; 99.8% of the energy in the first ms). The
   bump at 300 Hz (a resonant shelf).
 - HiCut / LoCut: -3 dB at the set frequency; slope 6 = 6 dB/oct (HiCut 1k: 2k -7, 5k -14, 10k -20); slope 36 = 36 dB/oct (2k -36, 3k -57).
   LoCut 500: slope 6 -> 100 Hz -14, slope 36 -> 250 Hz -48.
+X-DynEQ menus (screenshots): Processing SERIES / PARALLEL; View +-20 / 12 / 10 / 6 (display only); Top Graph INPUT / EXT S/C / OUTPUT /
+IN/OUT / EXT/OUT; Focus OFF / STEREO / LEFT / RIGHT / MID / SIDE; Phase OFF / polarity / L-polarity / R-polarity; Scale -200..+200%
+(scales every band's gain; negative = inverted curve); Input / Output +-36 dB; HQ.
