@@ -45,3 +45,13 @@ X-DynEQ band panel: filter types Classic Sym., Classic Asym., Proport. 1/2/3, Co
 Freq / Gain / Q (+ note name). Dynamics: T/Hold -60..0 dB (Auto default), Ratio 1-20:1 (3:1), Knee % (50), Range -20..+20 dB (defaults to
 minus the gain, so loud passages pull the band back to flat; the second curve on the display shows the fully-moved state), Attack 0.5-500 ms
 and Release 5-5000 ms (Auto; turning Auto off shows 10 / 50 ms), Hold, Mode Cmp / Exp, S/C Internal or another band, S/C Listen, Chan.
+
+## X-DynEQ DQ1-DQ10 (Dec 31 2026, MOTTO track). Zero latency; Default is bit-transparent.
+- Band 3 at 1 kHz, Q 1: bell is symmetric, the dynamic part keeps the same shape (only the depth moves).
+- In DQ2-DQ9 the band only ever moved 3 dB (+6 quiet -> +3 loud; -6 -> -9; Exp: +3 quiet -> +6 loud), so Range was most likely ~-3 there
+  (readout not captured). DQ10 (gain 0, Range -20, T/Hold -30, 3:1): 1 kHz cut -0.8 / -6.1 / -12.8 / -19.4 dB at -30 / -20 / -10 / 0 dBFS
+  = slope 0.66 dB per dB = a true 3:1 ratio, reaching the full Range at 0 dBFS. Knee 50% spreads the start over about 10 dB.
+- Auto threshold acted around -35..-25 dBFS on this material. Ratio 20:1 just makes the move sharper (same 3 dB cap).
+- Attack (Auto, and 0.5 ms): full move within 5-10 ms. Release is slow: Auto about 1-3 dB per second; 5000 ms slower still.
+- Scale -100%: quiet +3, loud -6 at 1 kHz (inverts the curve but not simply as a mirror: worth a closer look only if we copy it).
+- Parallel = Series with one band (expected).
