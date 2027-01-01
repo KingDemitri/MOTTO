@@ -55,3 +55,14 @@ and Release 5-5000 ms (Auto; turning Auto off shows 10 / 50 ms), Hold, Mode Cmp 
 - Attack (Auto, and 0.5 ms): full move within 5-10 ms. Release is slow: Auto about 1-3 dB per second; 5000 ms slower still.
 - Scale -100%: quiet +3, loud -6 at 1 kHz (inverts the curve but not simply as a mirror: worth a closer look only if we copy it).
 - Parallel = Series with one band (expected).
+
+## VMR FG-116 Vintage (1176-style) K1-K7 (Jan 1 2027, MOTTO track). Defaults: Input -36, Output -12, Attack 1, Release 7, Ratio 4, Circuit 1, Mix 100.
+- Default: +0.5 dB, only compresses near full scale (1 kHz 0 dBFS: -5.4 dB of GR). Slight colour: +0.7 at 5k, -0.5 at 19k. Zero latency.
+- Input +12 (K2): clean +12.5 up to -20 dBFS, then 1 kHz at -10 / 0 dBFS = 7.3 / 16.6 dB of GR. Harmonics appear with the input drive even
+  below threshold: H2 -47 / H3 -49 dB at -20 dBFS, -32 / -36 at 0 (both even and odd).
+- Ratio 20 (K3) gave slightly LESS GR at these levels (like a 1176, higher ratios move the threshold up). Drum loop crest 16.0 -> 13.4-13.7.
+- Attack is near-instant at every setting (full GR within 1 ms on a -50 -> -10 jump). Release: most recovers in ~10-50 ms, then the last
+  ~4 dB comes back slowly over ~1-1.5 s (two-stage, program-dependent). Attack/Release 7 (K4) = least GR (crest 14.1);
+  Attack/Release 1 (K5) = slow recovery, quiet passages stay down ~1-3 dB (crest 15.7).
+- Circuit 2 (K6): more 2nd harmonic (H2 -39 at -20 dBFS), slightly darker top (-0.8 at 8-19k), slower-edged attack (~5 ms).
+- HP sidechain (K7): lows pass through the detector less: 100 Hz at 0 dBFS -1.6 dB instead of -4.6; loop crest 12.3 (more squash on the rest).
