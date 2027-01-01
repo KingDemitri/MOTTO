@@ -80,3 +80,13 @@ and Release 5-5000 ms (Auto; turning Auto off shows 10 / 50 ms), Hold, Mode Cmp 
 - Level-compensated drive (quiet +0.3 at 40, +1.6 at 76). Drive 40: clean to -12 dBFS, breaks up at -6 (H2..H5 -27/-29/-32/-36), 0 dBFS
   -2 dB with H2 -14 / H3 -21. Drive 76: breaks up from -12 dBFS, softer cap than FG-73 (GR -0.6 / -3.6 / -7.2 at -12 / -6 / 0), mixed
   2nd + 3rd (-16/-14 at 0 dBFS). Loud lows squash hardest (0 dBFS: 20 Hz -15, 50 Hz -9 vs 1 kHz -7). Loop crest 16 -> 11.5.
+
+## VMR Custom D Chorus CD1-CD4 (Jan 1 2027, MOTTO track). Defaults: Delay 5 ms, Depth 5 ms, LFO 0.25 Hz, Bias 50%, HP Cutoff 60 Hz,
+Enhance 0 (max +20 dB), Mix ~50. Not the Roland Dimension D (no 1-4 modes): a flexible stereo chorus.
+- Default: dry at -3 dB plus a modulated wet; at the impulse the wet sat between ~5 and ~10 ms with L and R at opposite ends of the sweep
+  (L strongest at 10 ms, R at 5 ms = LFO in anti-phase between sides). Mono pink in: L/R correlation 0.65, side -4.6 dB re mid at 200 Hz-8 kHz.
+- HP Cutoff keeps the lows out of the wet: 20-60 Hz side -26 dB (mono). Wet is darker and narrower above 8 kHz (side -13.5 dB).
+- Random (CD2): both sides at the same ~7.7 ms at the impulse and the modulation becomes irregular (level wobble +-4 dB on a steady tone
+  instead of a smooth sweep). Bias 90 (CD3): no clear change in these averages (LFO shape skew; not isolated by this test).
+- Enhance +20 (CD4): the wet becomes much louder and wider: correlation -0.13, side 3 dB OVER mid in the mids, +3-4 dB level at 200 Hz-8 kHz.
+  LFO rate/depth not reliably fitted (test tones too short for a 4 s LFO cycle).
