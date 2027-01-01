@@ -66,3 +66,10 @@ and Release 5-5000 ms (Auto; turning Auto off shows 10 / 50 ms), Hold, Mode Cmp 
   Attack/Release 1 (K5) = slow recovery, quiet passages stay down ~1-3 dB (crest 15.7).
 - Circuit 2 (K6): more 2nd harmonic (H2 -39 at -20 dBFS), slightly darker top (-0.8 at 8-19k), slower-edged attack (~5 ms).
 - HP sidechain (K7): lows pass through the detector less: 100 Hz at 0 dBFS -1.6 dB instead of -4.6; loop crest 12.3 (more squash on the rest).
+
+## VMR FG-73 (Neve 1073 pre, no EQ) N1-N3 (Jan 1 2027, MOTTO track). Drive 20-80 dB (default 20), Trim +-12, polarity. Zero latency.
+- Level-compensated: quiet gain stays ~0 (+0.3 at 50, +1.5 at 80). Frequency response nearly flat (+0.2 dB bump at 50-63 Hz, -0.2 at 20 Hz).
+- Clean until a sharp break-up point, which drive moves down: drive 20 clean to 0 dBFS (H3 -86); drive 50 clean to -6 dBFS, at 0 dBFS
+  H2 -20 / H3 -21; drive 80 breaks up from ~-20 dBFS and then caps the output near -17 dBFS (GR -6 / -11 / -17 at -12 / -6 / 0).
+- Break-up is strongly EVEN: drive 80 at -12 dBFS: H2 -7, H3 -38, H4 -17 (2nd and 4th dominate), turning odd as it is pushed further
+  (0 dBFS: H2 -17, H3 -11). Same at 100 Hz (lows not treated differently). Drum loop crest 16 -> 7.8 at drive 80 (heavy squash).
