@@ -73,3 +73,10 @@ and Release 5-5000 ms (Auto; turning Auto off shows 10 / 50 ms), Hold, Mode Cmp 
   H2 -20 / H3 -21; drive 80 breaks up from ~-20 dBFS and then caps the output near -17 dBFS (GR -6 / -11 / -17 at -12 / -6 / 0).
 - Break-up is strongly EVEN: drive 80 at -12 dBFS: H2 -7, H3 -38, H4 -17 (2nd and 4th dominate), turning odd as it is pushed further
   (0 dBFS: H2 -17, H3 -11). Same at 100 Hz (lows not treated differently). Drum loop crest 16 -> 7.8 at drive 80 (heavy squash).
+
+## VMR FG-76 Vintage Pre (V76-style) S1-S3 (Jan 1 2027, MOTTO track). Drive 3-76 dB (default 3), Trim +-12, polarity. Zero latency.
+- **Always-on 2nd harmonic, even quiet:** default H2 about -75 dB at 1 kHz and a level-independent -56 dB at 100 Hz (stronger in the lows);
+  grows to -48 / -47 at 0 dBFS. Slight air lift +0.3..0.4 dB from 5 kHz up.
+- Level-compensated drive (quiet +0.3 at 40, +1.6 at 76). Drive 40: clean to -12 dBFS, breaks up at -6 (H2..H5 -27/-29/-32/-36), 0 dBFS
+  -2 dB with H2 -14 / H3 -21. Drive 76: breaks up from -12 dBFS, softer cap than FG-73 (GR -0.6 / -3.6 / -7.2 at -12 / -6 / 0), mixed
+  2nd + 3rd (-16/-14 at 0 dBFS). Loud lows squash hardest (0 dBFS: 20 Hz -15, 50 Hz -9 vs 1 kHz -7). Loop crest 16 -> 11.5.
